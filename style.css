@@ -1,0 +1,182 @@
+/* Umum */
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#f9fbff;
+    color:#333;
+}
+
+/* Header & Navigasi */
+header{
+    background:#afc4e4;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+nav ul{
+    list-style:none;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* Konten */
+main{
+    padding:30px 15px;
+}
+
+.kotak-konten{
+    max-width:800px;
+    margin:0 auto 30px;
+    padding:20px;
+    background:#fff;
+    text-align:center;
+    border-radius:8px;
+}
+
+/* Judul */
+h2,h3{
+    color:#afc4e4;
+    text-align:center;
+}
+
+/* Tabel */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#eee;
+}
+
+/* Gambar, audio, video */
+img,audio,video{
+    display:block;
+    margin:15px auto;
+    max-width:100%;
+}
+
+/* Section interaktif */
+section{
+    text-align:center;
+    margin-top:30px;
+}
+
+input,button{
+    padding:8px;
+    margin:5px;
+}
+
+button{
+    background:#afc4e4;
+    border:none;
+    color:#fff;
+    border-radius:5px;
+}
+
+/* Footer */
+footer{
+    background:#afc4e4;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+}
+
+.kotak-konten{
+    max-width:800px;
+    margin:30px auto;
+    padding:20px;
+    background:#e0eaeb;
+    text-align:center;
+    border-radius:8px;
+}
+
+.list-rapi{
+    padding-left:20px;
+    text-align:left;
+}
+
+.list-rapi li{
+    margin:5px 0;
+}
+
+.foto-produk{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.foto-produk img{
+    width:100px;
+}
+
+/* Bingkai & efek hover khusus galeri */
+/* Gambar & Card */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    margin: 20px auto;
+    max-width: 300px;
+    border: 1px solid #ccc;
+}
+
+/* Galeri Grid / Flex */
+.galeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Efek Hover (Tugas Pertemuan 13) */
+.hover-aktif {
+    transform: scale(1.05);
+    transition: 0.3s ease;
+    border: 2px solid #e2b57a;
+}
+
+/* Responsif (HP & Tablet) */
+@media (max-width: 768px) {
+    .galeri {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
+

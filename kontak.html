@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak - Carliind Collection</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Carliind Collection</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kotak-konten">
+    <h2>Hubungi Kami</h2>
+    <p>Silakan isi formulir berikut untuk menghubungi tim Carliind Collection:</p>
+
+    <form id="formKontak" action="" method="post">
+      <label for="nama">Nama:</label><br>
+      <input type="text" id="nama" name="nama" required /><br><br>
+
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" name="email" required /><br><br>
+
+      <!-- Tambahan Nomor Telepon -->
+      <label for="telepon">Nomor Telepon:</label><br>
+      <input type="tel" id="telepon" name="telepon" pattern="[0-9]{10,13}" title="Masukan Nomor Telepon 10-13 digit" required><br><br>
+
+      <!-- Tambahan Alamat -->
+      <label for="alamat">Alamat:</label><br>
+      <input type="text" id="alamat" name="alamat" placeholder="Alamat lengkap"><br><br>
+
+      <label for="kategori">Kategori Pesan:</label><br>
+      <select id="kategori" name="kategori">
+        <option value="umum">Umum</option>
+        <option value="produk">Produk</option>
+        <option value="kerjasama">Kerja Sama</option>
+      </select><br><br>
+
+      <label for="pesan">Pesan:</label><br>
+      <textarea id="pesan" name="pesan" rows="5" cols="30"></textarea><br><br>
+
+      <label for="file">Lampirkan File (gambar/dokumen):</label><br>
+      <input type="file" id="file" name="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"><br><br>
+
+      <input type="checkbox" id="langganan" name="langganan" value="ya">
+      <label for="langganan">Saya ingin menerima promo terbaru Carliind Collection</label><br><br>
+
+      <label for="tanggal">Tanggal pengiriman Pesan:</label><br>
+      <input type="date" id="tanggal" name="tanggal"><br><br>
+
+      <label for="gender">Jenis Kelamin:</label><br>
+      <input type="radio" name="gender" value="pria"> Pria
+      <input type="radio" name="gender" value="wanita"> Wanita<br><br>
+
+      <button type="submit">Kirim</button>
+      <button type="reset">Clear Data</button>
+      <p id="errorMsg" style="color:red;"></p> 
+    </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Carliind Collection</p>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("formKontak");
+    const nama = document.getElementById("nama");
+    const email = document.getElementById("email");
+    const pesan = document.getElementById("pesan");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (nama.value === "" || email.value === "" || pesan.value === "") {
+        errorMsg.textContent = "Semua field harus diisi.";
+      } else {
+        errorMsg.textContent = "";
+        const feedback = document.createElement("p");
+          feedback.textContent = "Pesan berhasil dikirim! Terima kasih telah menghubungi Carliind Collection.";
+          feedback.style.color = "green";
+          feedback.style.fontWeight = "bold";
+          form.appendChild(feedback);
+          setTimeout(() => feedback.remove(), 10000);
+          form.reset();
+      }
+    });
+  });
+  </script>
+</body>
+</html>

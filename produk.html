@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk - Carliind Collection</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Carliind Collection</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="kotak-konten">
+        <h2>Produk Unggulan Kami</h2>
+        <p>Berikut adalah daftar produk gamis dari Carliind Collection yang kami sediakan:</p>
+        </div>
+
+        <table border="1" cellspacing="0" cellpadding="5">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th>Gambar</th>
+                    <th>Deskripsi Produk</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="gamisdewasasyari.jpeg" alt="Gamis Dewasa Syar'i" width="100"></td>
+                    <td>Gamis syar'i dengan desain elegan, bahan adem dan jatuh, nyaman dipakai sehari-hari maupun acara spesial.</td>
+                    <td>Rp 250.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gamisanakcasual.jpeg" alt="Gamis Anak Casual" width="100"></td>
+                    <td>Gamis anak casual dengan bahan adem dan ringan, nyaman dipakai bermain maupun jalan-jalan.</td>
+                    <td>Rp 150.000</td>
+                </tr>
+                <tr>
+                    <td><img src="gamisdewasacasual.jpeg" alt="Gamis Dewasa Casual" width="100"></td>
+                    <td>Gamis Dewasa Casual model terbaru dengan potongan simple, cocok untuk sehari-hari.</td>
+                    <td>Rp 200.000</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="text-align: center; background-color:#eee;">Semua harga dapat berubah sesuai promo yang berlaku</td>
+                </tr>
+            </tbody>
+        </table>
+        
+
+        <div class="kotak-konten">
+            <h3>Profil Produk</h3>
+            <img src="gamis1.jpeg" alt="Gamis Dewasa Elegant" width="100" />
+            <p>Gamis Dewasa Elegant adalah produk best seller Carliind Collection dengan desain modern, bahan berkualitas, dan harga terjangkau.</p>
+        </div>
+
+        <h3>Dengarkan Cerita Kami</h3>
+        <audio controls>
+            <source src="audiocerita-umkm.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung pemutar audio.
+        </audio>
+
+        <h3>Tonton Video Kami</h3>
+        <video controls width="200">
+            <source src="gamis.vidio.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video.
+        </video>
+
+        <hr>
+        <section>
+            <h3>Cek Kategori Usia Pelanggan</h3>
+            <input type="number" id="usia" placeholder="Masukkan usia kamu">
+            <button onclick="cekUsia()">Cek</button>
+            <p id="hasilUsia"></p>
+        </section>
+        <section>
+            <h3>Testimoni Pelanggan</h3>
+            <div id="testimoni"></div>
+        </section>
+        <section>
+            <h3>Hitung Total Belanja</h3>
+            <label>Harga Produk (Rp): </label>
+            <input type="number" id="harga" placeholder="contoh: 250000"><br>
+            <label>Jumlah Beli: </label>
+            <input type="number" id="jumlah" placeholder="contoh: 2"><br>
+            <button onclick="tampilkanTotal()">Hitung</button>
+            <p id="hasilTotal"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Carliind Collection</p>
+    </footer>
+    <script>
+        function cekUsia() {
+            let usia = document.getElementById("usia").value;
+            let kategori = "";
+
+            if (usia < 13) {
+                kategori = "Anak-anak";
+            } else if (usia <= 17) {
+                kategori = "Remaja";
+            } else if (usia <= 60) {
+                kategori = "Dewasa";
+            } else {
+                kategori = "Lansia";
+            }
+
+            document.getElementById("hasilUsia").textContent = "Kategori: " + kategori;
+        }
+        const daftarTestimoni = [
+            "Produknya bagus banget, bahan adem.",
+            "Pengiriman cepat dan rapi.",
+            "Modelnya kekinian, cocok buat acara formal.",
+            "Harga terjangkau tapi kualitas tetap bagus.",
+            "Sudah langganan, selalu puas belanja di sini!"
+        ];
+
+        let wadahTestimoni = document.getElementById("testimoni");
+        daftarTestimoni.forEach((isi, index) => {
+            let p = document.createElement("p");
+            p.textContent = (index + 1) + ". " + isi;
+            wadahTestimoni.appendChild(p);
+        });
+        function hitungTotal(harga, jumlah) {
+            return harga * jumlah;
+        }
+
+        function tampilkanTotal() {
+            let harga = parseInt(document.getElementById("harga").value);
+            let jumlah = parseInt(document.getElementById("jumlah").value);
+            let total = hitungTotal(harga, jumlah);
+
+            document.getElementById("hasilTotal").textContent = "Total belanja: Rp " + total.toLocaleString("id-ID");
+        }
+    </script>
+</body>
+</html>

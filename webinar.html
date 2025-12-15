@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pendaftaran Webinar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h2>Form Pendaftaran Webinar</h2>
+
+<form id="formWebinar">
+
+  <label>Nama Lengkap</label>
+  <input type="text" id="nama">
+  <p class="error" id="namaError"></p>
+
+  <label>Email</label>
+  <input type="text" id="email">
+  <p class="error" id="emailError"></p>
+
+  <label>No HP</label>
+  <input type="text" id="hp">
+  <p class="error" id="hpError"></p>
+
+  <label>Topik Webinar</label>
+  <select id="topik">
+    <option value="">-- Pilih Topik --</option>
+    <option value="Gamis Casual">Tips Memilih Gamis untuk Acara Santai</option>
+    <option value="Gamis Formal">Panduan Memilih Gamis Resmi</option>
+    <option value="Hijab Mix Match">Mix and Match Hijab & Gamis</option>
+    <option value="Tren Fashion Muslimah">Tren Fashion Muslimah 2024</option>
+    <option value="Perawatan Baju Muslim">Cara Merawat dan Menyimpan Baju Muslim</option>
+  </select>
+  <p class="error" id="topikError"></p>
+
+  <label>
+    <input type="checkbox" id="setuju">  
+    Saya menyetujui syarat & ketentuan
+  </label>
+  <p class="error" id="setujuError"></p>
+
+  <button type="submit">Daftar</button>
+
+</form>
+
+<script>
+// Ambil elemen input
+const form = document.getElementById("formWebinar");
+const nama = document.getElementById("nama");
+const email = document.getElementById("email");
+const hp = document.getElementById("hp");
+const topik = document.getElementById("topik");
+const setuju = document.getElementById("setuju");
+
+// Elemen error
+const namaError = document.getElementById("namaError");
+const emailError = document.getElementById("emailError");
+const hpError = document.getElementById("hpError");
+const topikError = document.getElementById("topikError");
+const setujuError = document.getElementById("setujuError");
+
+// Validasi realtime (seperti modul: input/blur/change)
+nama.addEventListener("input", validateNama);
+email.addEventListener("input", validateEmail);
+hp.addEventListener("input", validateHP);
+topik.addEventListener("change", validateTopik);
+setuju.addEventListener("change", validateSetuju);
+
+// Fungsi validasi
+function validateNama() {
+  if (nama.value.trim().length < 3) {
+    namaError.textContent = "Nama minimal 3 karakter";
+    return false;
+  }
+  namaError.textContent = "";
+  return true;
+}
+
+function validateEmail() {
+  if (!email.value.includes("@")) {
+    emailError.textContent = "Email harus mengandung @";
+    return false;
+  }
+  if (email.value.includes("yahoo.com")) {
+    emailError.textContent = "Email dengan domain yahoo.com tidak diperbolehkan";
+    return false;
+  }
+  emailError.textContent = "";
+  return true;
+}
+
+function validateHP() {
+  if (!/^[0-9]+$/.test(hp.value)) {
+    hpError.textContent = "Nomor HP harus angka";
+    return false;
+  }
+  hpError.textContent = "";
+  return true;
+}
+
+function validateTopik() {
+  if (topik.value === "") {
+    topikError.textContent = "Silakan pilih topik webinar";
+    return false;
+  }
+  topikError.textContent = "";
+  return true;
+}
+
+function validateSetuju() {
+  if (!setuju.checked) {
+    setujuError.textContent = "Anda harus menyetujui syarat & ketentuan";
+    return false;
+  }
+  setujuError.textContent = "";
+  return true;
+}
+
+// Validasi saat submit
+form.addEventListener("submit", function(e) {
+  let valid =
+    validateNama() &
+    validateEmail() &
+    validateHP() &
+    validateTopik() &
+    validateSetuju();
+
+  if (!valid) {
+    e.preventDefault();
+    alert("Form belum lengkap, periksa kembali.");
+  } else {
+    alert("Pendaftaran berhasil!");
+  }
+});
+</script>
+
+</body>
+</html>
